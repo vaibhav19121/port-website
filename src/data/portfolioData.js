@@ -4,6 +4,27 @@ import Workflow from "@/assets/images/workflow.webp";
 import Copilot from "@/assets/images/copilot.webp";
 import Agent from "@/assets/images/agent.webp";
 import AgentWorking from "@/assets/images/agentworking.webp";
+import SeekRealSplash from "@/assets/images/seekreal/seekreal-splash.jpg";
+import SeekRealDispatches from "@/assets/images/seekreal/seekreal-dispatches.jpg";
+import SeekRealTripTracking from "@/assets/images/seekreal/seekreal-trip-tracking.jpg";
+import SeekRealDeliveryPriority from "@/assets/images/seekreal/seekreal-delivery-priority.jpg";
+import SeekRealTripDetails from "@/assets/images/seekreal/seekreal-trip-details.jpg";
+import SeekRealProfile from "@/assets/images/seekreal/seekreal-profile.jpg";
+import YokeYogaIntro from "@/assets/images/yoke-yoga/yoke-yoga-01-intro.jpg";
+import YokeYogaIntroIllustration from "@/assets/images/yoke-yoga/yoke-yoga-02-intro-illustration.jpg";
+import YokeYogaOnboardingGoals from "@/assets/images/yoke-yoga/yoke-yoga-03-onboarding-goals.jpg";
+import YokeYogaPracticeFeed from "@/assets/images/yoke-yoga/yoke-yoga-04-practice-feed.jpg";
+import YokeYogaAuraPoints from "@/assets/images/yoke-yoga/yoke-yoga-05-aura-points.jpg";
+import YokeYogaWellnessLibrary from "@/assets/images/yoke-yoga/yoke-yoga-06-wellness-library.jpg";
+import YokeYogaSelfCarePath from "@/assets/images/yoke-yoga/yoke-yoga-07-self-care-path.jpg";
+import YokeYogaMilestones from "@/assets/images/yoke-yoga/yoke-yoga-08-milestones.jpg";
+import YokeYogaWellnessTracker from "@/assets/images/yoke-yoga/yoke-yoga-09-wellness-tracker.jpg";
+import YokeYogaLiveSessions from "@/assets/images/yoke-yoga/yoke-yoga-10-live-sessions.jpg";
+
+// Temporary placeholder screenshot — swap for real images when available
+const placeholder = (label, color = "7c3aed", size = "460x998") =>
+  `https://placehold.co/${size}/0f0f14/${color}?text=${encodeURIComponent(label)}`;
+
 export const personalInfo = {
   name: "Vaibhav Mehar",
   title: "Mobile Application Developer",
@@ -107,7 +128,7 @@ export const projects = [
       android: "https://play.google.com/store/apps/details?id=com.yoke.yoga",
     },
     description: "An award-winning community wellness app that brings yoga, social self-care tracking, and co-regulated healing into one beautifully connected platform — available on iOS and Android.",
-    longDescription: "Yoke Yoga is a community-first wellness platform that goes far beyond a typical yoga app. It transforms isolated self-care into a shared, social experience — users track their mood, energy, and practice daily, share 'glimmers' (positive micro-moments), and co-regulate with others in the Sangha community feed. The app features a curated library of short, accessible yoga sessions filterable by mood, need, body type, or lifestyle (e.g. #BackPain, #Anxiety, #Sleep, #Perimenopause). Instructors are diverse, trauma-informed, and inclusive. A gamified Aura Points system rewards users for both self-care and community engagement. Premium subscribers get unlimited access to classes, series, offline downloads, and themed monthly content — all for less than 20 cents a class. Trusted by TedX, CBS, Yoga Alliance, Kripalu, and HuffPost.",
+    longDescription: "Yoke Yoga is a community-first wellness platform that goes far beyond a typical yoga app. It transforms isolated self-care into a shared, social experience — users track their mood, energy, and practice daily, share 'glimmers' (positive micro-moments), and co-regulate with others in the Sangha community feed. The app features a curated library of short, accessible yoga sessions filterable by mood, need, body type, or lifestyle (e.g. #BackPain, #Anxiety, #Sleep, #Perimenopause). Instructors are diverse, trauma-informed, and inclusive. A gamified Aura Points system rewards users for both self-care and community engagement. Premium subscribers get unlimited access to classes, series, offline downloads, and themed monthly content — all for less than 20 cents a class. I led React Native development across 4 completed phases of the app, reaching 5K+ downloads across the Play Store and App Store, and built an animation-rich daily-ritual experience with Lottie and Reanimated backed by offline-first caching for the yoga library and downloads. Trusted by TedX, CBS, Yoga Alliance, Kripalu, and HuffPost.",
     image: "https://yokeyoga.com/wp-content/uploads/2024/05/Yoke-Yoga-Logo-symbol-transparent.png",
     websiteUrl: "https://yokeyoga.com",
     color: "#a78bfa",
@@ -123,6 +144,8 @@ export const projects = [
       "CodePush",
       "React Navigation",
       "Reanimated",
+      "Lottie",
+      "Google/Apple Sign-In",
     ],
     features: [
       "Community Sangha feed — share glimmers, reflections & practice moments",
@@ -132,6 +155,8 @@ export const projects = [
       "Short, accessible sessions — works in pajamas, at a desk, or mid-chores",
       "Co-Care system — practice alongside others for nervous system co-regulation",
       "Offline downloads — save favorite classes for anytime, anywhere access",
+      "Offline-first caching for the yoga library and downloaded content",
+      "Animation-rich UI built with Lottie and Reanimated",
       "Google & Apple Sign-In for frictionless onboarding",
       "Push notifications for community activity and reminders",
       "In-app purchases — Monthly ($9.99/mo) and Annual ($59.99/yr) plans",
@@ -140,6 +165,8 @@ export const projects = [
     ],
     highlights: [
       { label: "Platforms", value: "iOS & Android" },
+      { label: "Downloads", value: "5K+" },
+      { label: "Phases Delivered", value: "4" },
       { label: "Pricing", value: "Free + Premium" },
       { label: "Monthly Plan", value: "$9.99 / month" },
       { label: "Annual Plan", value: "$59.99 / year" },
@@ -157,10 +184,106 @@ export const projects = [
       { quote: "What a breath of fresh air!", name: "Claire H.", role: "Yoga Practitioner" },
       { quote: "So many amazing teachers!", name: "Ariane W.", role: "Teacher" },
     ],
+    screenshots: [
+      YokeYogaIntro,
+      YokeYogaIntroIllustration,
+      YokeYogaOnboardingGoals,
+      YokeYogaPracticeFeed,
+      YokeYogaAuraPoints,
+      YokeYogaWellnessLibrary,
+      YokeYogaSelfCarePath,
+      YokeYogaMilestones,
+      YokeYogaWellnessTracker,
+      YokeYogaLiveSessions,
+    ],
+    video: null,
     links: {
       demo: "https://yokeyoga.com",
       ios: "https://apps.apple.com/us/app/yoke-yoga/id6480213431",
       android: "https://play.google.com/store/apps/details?id=com.yoke.yoga",
+      github: null,
+    },
+    featured: true,
+  },
+  {
+    id: "seekreal",
+    title: "SeekReal",
+    category: "Mobile App",
+    platform: "React Native",
+    status: "Live",
+    year: "2025",
+    description: "A dispatch management app for multi-destination deliveries, with role-based workflows for drivers and QA site engineers — from truck loading to final delivery.",
+    longDescription: "SeekReal's dispatch management module digitizes the full lifecycle of a delivery — from dispatch initiation and truck loading through to multi-destination delivery execution. The app supports two distinct user roles, Driver and QA Site Engineer, each with its own workflow and permissions. Drivers can view dynamic dispatch details, capture multiple images of truck loading as proof, and step through each delivery stop, while QA Site Engineers verify and track dispatches on site. All flows are backed by REST API integration and centralized state management to keep dispatch status consistent across users.",
+    image: null,
+    color: "#f97316",
+    tech: ["React Native", "REST APIs", "State Management", "Multi-Image Capture", "Role-Based Workflows", "React Navigation"],
+    features: [
+      "Multi-destination delivery support within a single dispatch",
+      "End-to-end dispatch lifecycle management",
+      "Role-based workflows for Drivers and QA Site Engineers",
+      "Dynamic dispatch details driven by API data",
+      "Multi-image capture for truck loading verification",
+      "Dispatch initiation and step-by-step delivery execution flows",
+      "Live trip tracking with map view and location sharing",
+      "Suggested delivery priority order with trip progress tracking",
+    ],
+    highlights: [
+      { label: "Platform", value: "React Native" },
+      { label: "User Roles", value: "Driver · QA Site Engineer" },
+      { label: "Module", value: "Dispatch Management" },
+    ],
+    screenshots: [
+      SeekRealSplash,
+      SeekRealDispatches,
+      SeekRealTripTracking,
+      SeekRealDeliveryPriority,
+      SeekRealTripDetails,
+      SeekRealProfile,
+    ],
+    video: null,
+    links: { demo: "#", github: null },
+    featured: true,
+  },
+  {
+    id: "clinical-compass-md",
+    title: "Clinical Compass MD",
+    category: "Mobile App",
+    platform: "React Native (iOS)",
+    status: "Live",
+    year: "2025",
+    description: "A clinical decision support app giving physicians fast access to evidence-based, physician-verified guidance across multiple medical sub-specialties.",
+    longDescription: "Clinical Compass MD is a clinical decision support tool built for physicians and healthcare professionals. It delivers evidence-based, physician-verified guidance across multiple medical sub-specialties in a format designed for quick lookups during busy clinical shifts. Access is restricted to verified healthcare professionals through secure physician authentication, in line with healthcare data-privacy requirements, and the architecture is built to expand to additional sub-specialties over time.",
+    image: null,
+    color: "#0ea5e9",
+    tech: ["React Native", "Firebase", "Physician Authentication", "Clinical Decision Support APIs", "Secure Data Handling"],
+    features: [
+      "Evidence-based, physician-verified clinical guidance",
+      "Coverage across multiple medical sub-specialties",
+      "Secure authentication limited to verified healthcare professionals",
+      "Data handling aligned with healthcare privacy requirements",
+      "Fast, intuitive UI designed for busy clinical environments",
+      "Architecture built to scale to additional sub-specialties",
+    ],
+    highlights: [
+      { label: "Platform", value: "iOS" },
+      { label: "Audience", value: "Physicians & Clinicians" },
+      { label: "Access", value: "Verified Professionals Only" },
+    ],
+    storeLinks: {
+      ios: "https://apps.apple.com/in/app/clinical-compass-md/id6780408417",
+    },
+    screenshots: [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/bd/5b/bb/bd5bbb85-a091-f06d-be3f-bb0c5c3d4956/1242_X_2688.png/460x996bb.webp",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/02/7f/62/027f624e-6b54-1bbb-ec11-a5fdc9b62b76/1242_X_2688-1.png/460x996bb.webp",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f4/b8/a0/f4b8a0da-7fd6-ed35-de0d-09fb0c340ef7/1284_X_2778__U00281_U0029.png/460x996bb.webp",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/78/b8/38/78b838ac-473d-42e6-eceb-01333db52269/1242_X_2688-2.png/460x996bb.webp",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b7/8c/39/b78c3976-2a86-369e-c0c4-4f41ad076cfb/1242_X_2688-3.png/460x996bb.webp",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d6/b4/54/d6b45499-0086-1307-c13e-2b70a53954df/1242_X_2688-4.png/460x996bb.webp",
+    ],
+    video: null,
+    links: {
+      demo: "https://apps.apple.com/in/app/clinical-compass-md/id6780408417",
+      ios: "https://apps.apple.com/in/app/clinical-compass-md/id6780408417",
       github: null,
     },
     featured: true,
@@ -186,9 +309,8 @@ export const projects = [
       "Server-Sent Events for live notifications",
     ],
     screenshots: [
-      // Add your screenshot URLs here
-      "https://example.com/screenshot1.png",
-      "https://example.com/screenshot2.png",
+      placeholder("ChiroPractor 1", "00ff88"),
+      placeholder("ChiroPractor 2", "00ff88"),
     ],
     video: "https://vaib19121.github.io/Portfolio/assets/Videos/ChiropractorDemo.mp4", 
     links: { demo: "#", github: null },
@@ -198,18 +320,19 @@ export const projects = [
     id: "soul33",
     title: "Soul33",
     category: "Mobile App",
-    platform: "React Native",
-    status: "Production",
+    platform: "React Native (iOS & Android)",
+    status: "Live",
     year: "2023",
-    description: "A meditation and wellness app featuring background music, tarot card readings, offline downloads, and personalized content delivery.",
-    longDescription: "Soul33 is a comprehensive mindfulness platform that brings meditation, tarot, and wellness content together in one beautifully designed app. Users can download content for offline playback, explore personalized tarot readings, and engage with a calming background music player powered by Track Player. Firebase Remote Config enables A/B testing and feature flags without new releases.",
+    description: "A mindfulness app with 10K+ users featuring a background audio player, tarot card readings, offline downloads, and personalized content delivery.",
+    longDescription: "Soul33 is a comprehensive mindfulness platform with 10K+ users across the Play Store and App Store, bringing meditation, tarot, and wellness content together in one beautifully designed app. It's built around daily rituals — meditation audio and tarot readings — with offline-first content caching so sessions are never interrupted. A calming background audio player is powered by Track Player, and Firebase Remote Config enables A/B testing and feature flags without new App Store releases.",
     image: null,
     color: "#7c3aed",
-    tech: ["React Native", "Track Player", "Firebase", "CodePush", "Tarot API", "Redux"],
+    tech: ["React Native", "Track Player", "Firebase", "CodePush", "Redux", "FCM", "Google/Apple Sign-In"],
     features: [
-      "Background music player with Track Player",
+      "Background audio player with Track Player",
       "Tarot card reading feature",
-      "Offline content downloads",
+      "Offline content downloads with offline-first caching",
+      "Daily-ritual mindfulness flows (meditation audio, tarot readings)",
       "Google & Apple Sign-In",
       "Push notifications (FCM)",
       "Firebase Remote Config for A/B tests",
@@ -239,16 +362,16 @@ export const projects = [
     tech: [
       "React.js",
       "Node.js",
-      "Redux Toolkit",
-      "REST APIs",
-      "WebSocket",
+      "Zustand",
       "MongoDB",
       "PostgreSQL",
       "JWT Authentication",
       "RBAC",
-      "Material-UI",
+      "Shadcn-UI",
+      "Chart.js",
+      "REST APIs",
+      "WebSocket",
       "React Router",
-      "Chart.js / Recharts",
     ],
     features: [
       "Agent Orchestration Engine — runtime with permission checks, tool invocation, and retry logic",

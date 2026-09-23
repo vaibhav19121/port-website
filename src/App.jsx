@@ -2,7 +2,6 @@ import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import CursorTrail from './components/CursorTrail';
 
 // Lazy load page components
 const Home = lazy(() => import('./pages/Home'));
@@ -21,13 +20,13 @@ function PageLoader() {
       justifyContent: 'center',
       alignItems: 'center',
       minHeight: '100vh',
-      background: 'var(--bg-primary)'
+      background: 'var(--bg)'
     }}>
       <div style={{
-        width: '40px',
-        height: '40px',
-        border: '3px solid rgba(0, 255, 136, 0.2)',
-        borderTop: '3px solid var(--accent-green)',
+        width: '24px',
+        height: '24px',
+        border: '2px solid var(--line)',
+        borderTop: '2px solid var(--ink)',
         borderRadius: '50%',
         animation: 'spin 0.8s linear infinite'
       }} />
@@ -38,7 +37,6 @@ function PageLoader() {
 export default function App() {
   return (
     <>
-      <CursorTrail />
       <Navbar />
       <main>
         <Suspense fallback={<PageLoader />}>

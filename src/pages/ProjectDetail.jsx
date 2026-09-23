@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { projects } from '../data/portfolioData';
 import './ProjectDetail.css';
 
@@ -59,31 +60,51 @@ export default function ProjectDetail() {
   return (
     <div className="project-detail-page">
       {/* Hero */}
-      <div className="pd-hero" style={{'--proj-color': project.color}}>
-        <div className="pd-hero-bg" />
+      <div className="pd-hero">
         <div className="container">
           <Link to="/projects" className="pd-back">← All Projects</Link>
           <div className="pd-hero-content">
             <div className="pd-tags">
               <span className="tag">{project.category}</span>
+              <span className="pd-meta-sep">·</span>
               <span className="pd-status">{project.status}</span>
+              <span className="pd-meta-sep">·</span>
               <span className="pd-year">{project.year}</span>
             </div>
             <h1 className="pd-title">{project.title}</h1>
             <p className="pd-subtitle">{project.description}</p>
             <div className="pd-actions">
-              {project.links.demo && project.links.demo !== '#' && (
+              {project.links.demo && project.links.demo !== '#' && project.links.demo !== project.links.ios && (
                 <a href={project.links.demo} target="_blank" rel="noreferrer" className="btn btn-primary">
-                  🌐 Live Demo
+                  Live site
+                  <ArrowUpRight size={16} />
+                </a>
+              )}
+              {project.links.ios && (
+                <a
+                  href={project.links.ios}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`btn ${project.links.demo === project.links.ios ? 'btn-primary' : 'btn-outline'}`}
+                >
+                  View on App Store
+                  <ArrowUpRight size={16} />
+                </a>
+              )}
+              {project.links.android && (
+                <a href={project.links.android} target="_blank" rel="noreferrer" className="btn btn-outline">
+                  Get it on Google Play
+                  <ArrowUpRight size={16} />
                 </a>
               )}
               {project.links.github && (
                 <a href={project.links.github} target="_blank" rel="noreferrer" className="btn btn-outline">
-                  GitHub →
+                  GitHub
+                  <ArrowUpRight size={16} />
                 </a>
               )}
               {project.links.demo === '#' && (
-                <span className="btn btn-outline" style={{opacity:0.5, cursor:'default'}}>🔒 Private / NDA</span>
+                <span className="pd-private">Private / NDA</span>
               )}
             </div>
           </div>
@@ -144,7 +165,7 @@ export default function ProjectDetail() {
                 <ul className="pd-features">
                   {project.features.map((f, i) => (
                     <li key={i} className="pd-feature-item">
-                      <span className="pf-check">✓</span>
+                      <span className="pf-check" aria-hidden="true" />
                       <span>{f}</span>
                     </li>
                   ))}
@@ -176,11 +197,10 @@ export default function ProjectDetail() {
               <div className="pd-more-grid">
                 {others.map(p => (
                   <Link key={p.id} to={`/projects/${p.id}`} className="pd-other-card">
-                    <div className="poc-accent" style={{background: p.color}} />
                     <div className="poc-cat">{p.category}</div>
                     <div className="poc-title">{p.title}</div>
                     <div className="poc-desc">{p.description.slice(0,80)}…</div>
-                    <div className="poc-arrow">View Project →</div>
+                    <div className="poc-arrow">View project →</div>
                   </Link>
                 ))}
               </div>

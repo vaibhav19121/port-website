@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Download } from 'lucide-react';
 import resumePDF from '../assets/pdf/Vaibhav_Mehar_Resume.pdf';
+import ThemeToggle from './ThemeToggle';
 import './Navbar.css';
 
 const navLinks = [
@@ -43,9 +44,7 @@ export default function Navbar() {
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="nav-inner container">
         <Link to="/" className="nav-logo">
-          <span className="logo-bracket">&lt;</span>
-          VM
-          <span className="logo-bracket">/&gt;</span>
+          Vaibhav Mehar
         </Link>
 
         <ul className="nav-links">
@@ -61,18 +60,19 @@ export default function Navbar() {
           ))}
         </ul>
 
+        <ThemeToggle />
+
         <a 
           href={resumePDF} 
           download="Vaibhav_Mehar_Resume.pdf"
-          className="btn btn-outline nav-cta"
-          style={{ marginRight: '12px' }}
+          className="btn btn-outline btn-sm nav-cta"
         >
-          <Download size={18} />
+          <Download size={14} />
           Resume
         </a>
 
-        <a href="mailto:vaibhavmehar16@gmail.com" className="btn btn-primary nav-cta">
-          Hire Me
+        <a href="mailto:vaibhavmehar16@gmail.com" className="btn btn-primary btn-sm nav-cta">
+          Get in touch
         </a>
 
         <button
@@ -100,15 +100,15 @@ export default function Navbar() {
           className="mobile-link"
           style={{display: 'flex', alignItems: 'center', gap: '8px'}}
         >
-          <Download size={18} />
+          <Download size={16} />
           Resume
         </a>
         <a 
           href="mailto:vaibhavmehar16@gmail.com" 
           className="btn btn-primary" 
-          style={{marginTop: '20px', width: '100%', textAlign: 'center'}}
+          style={{marginTop: '24px', width: '100%'}}
         >
-          Hire Me
+          Get in touch
         </a>
       </div>
     </nav>

@@ -76,8 +76,7 @@ export default function BlogDetail() {
   return (
     <div className="blog-detail-page">
       {/* Hero */}
-      <div className="bd-hero" style={{'--blog-color': blog.color}}>
-        <div className="bd-hero-bg" />
+      <div className="bd-hero">
         <div className="container">
           <Link to="/blogs" className="bd-back">← All Blogs</Link>
           
@@ -91,18 +90,7 @@ export default function BlogDetail() {
             <h1 className="bd-title">{blog.title}</h1>
             
             <div className="bd-meta">
-              <div className="bd-meta-item">
-                <span className="bd-meta-icon">✍️</span>
-                <span>{blog.author}</span>
-              </div>
-              <div className="bd-meta-item">
-                <span className="bd-meta-icon">📅</span>
-                <span>{blog.date}</span>
-              </div>
-              <div className="bd-meta-item">
-                <span className="bd-meta-icon">⏱️</span>
-                <span>{blog.readTime}</span>
-              </div>
+              {blog.author} · {blog.date} · {blog.readTime}
             </div>
           </div>
         </div>
@@ -192,7 +180,6 @@ export default function BlogDetail() {
               <div className="bd-more-grid">
                 {otherBlogs.map(b => (
                   <Link key={b.id} to={`/blogs/${b.id}`} className="bd-more-card">
-                    <div className="bmc-accent" style={{background: b.color}} />
                     <div className="bmc-tags">
                       {b.tags.slice(0, 2).map(t => (
                         <span key={t} className="tag">{t}</span>

@@ -1,12 +1,13 @@
 import { useState } from 'react';
+import { Mail, Phone, MapPin, FolderGit2 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import './Contact.css';
 
 const contactItems = [
-  { icon: '✉', label: 'Email', value: personalInfo.email, href: `mailto:${personalInfo.email}` },
-  { icon: '📞', label: 'Phone', value: personalInfo.phone, href: `tel:${personalInfo.phone}` },
-  { icon: '📍', label: 'Location', value: personalInfo.location, href: null },
-  { icon: '🐙', label: 'GitHub', value: 'Vaib19121', href: personalInfo.github },
+  { icon: Mail, label: 'Email', value: personalInfo.email, href: `mailto:${personalInfo.email}` },
+  { icon: Phone, label: 'Phone', value: personalInfo.phone, href: `tel:${personalInfo.phone}` },
+  { icon: MapPin, label: 'Location', value: personalInfo.location, href: null },
+  { icon: FolderGit2, label: 'GitHub', value: 'Vaib19121', href: personalInfo.github },
 ];
 
 export default function Contact() {
@@ -26,10 +27,9 @@ export default function Contact() {
   return (
     <div className="contact-page">
       <div className="page-hero">
-        <div className="page-hero-glow" />
         <div className="container">
           <div className="section-label">Say Hello</div>
-          <h1 className="page-title">Let's Work<br />Together</h1>
+          <h1 className="page-title">Let's work together</h1>
           <p className="page-desc">Have a project in mind or want to discuss an opportunity? I'd love to hear from you.</p>
         </div>
       </div>
@@ -47,7 +47,7 @@ export default function Contact() {
               <div className="ci-items">
                 {contactItems.map(item => (
                   <div key={item.label} className="ci-item">
-                    <div className="ci-icon">{item.icon}</div>
+                    <div className="ci-icon"><item.icon size={18} strokeWidth={1.75} /></div>
                     <div>
                       <div className="ci-label">{item.label}</div>
                       {item.href ? (
@@ -76,13 +76,13 @@ export default function Contact() {
               {submitted ? (
                 <div className="form-success">
                   <div className="fs-icon">✓</div>
-                  <h3>Message Sent!</h3>
-                  <p>Thanks for reaching out. I'll get back to you soon.</p>
+                  <h3>Message ready</h3>
+                  <p>Your email app should have opened with the message. I'll get back to you soon.</p>
                   <button className="btn btn-outline" onClick={() => setSubmitted(false)}>Send Another</button>
                 </div>
               ) : (
                 <form className="contact-form" onSubmit={handleSubmit}>
-                  <h2 className="cf-title">Send a Message</h2>
+                  <h2 className="cf-title">Send a message</h2>
                   <div className="cf-row">
                     <div className="cf-group">
                       <label>Your Name</label>
@@ -130,8 +130,7 @@ export default function Contact() {
                     />
                   </div>
                   <button type="submit" className="btn btn-primary cf-submit">
-                    <span>Send Message</span>
-                    <span>→</span>
+                    Send message
                   </button>
                 </form>
               )}

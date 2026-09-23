@@ -6,53 +6,47 @@ export default function Blogs() {
   return (
     <div className="blogs-page">
       <div className="page-hero">
-        <div className="page-hero-glow" />
         <div className="container">
           <div className="section-label">Writing</div>
           <h1 className="page-title">Blogs</h1>
-          <p className="page-desc">Thoughts, tutorials, and insights from my experience building mobile apps.</p>
+          <p className="page-desc">Notes, tutorials, and lessons from building mobile apps in production.</p>
         </div>
       </div>
 
       <section className="section">
         <div className="container">
-          <div className="blogs-grid">
-            {blogs.map((blog, i) => (
-              <Link 
-                key={blog.id} 
-                to={`/blogs/${blog.id}`}
-                className="blog-card" 
-                style={{'--blog-color': blog.color}}
-              >
-                <div className="bc-accent" style={{background: blog.color}} />
-                <div className="bc-header">
-                  <div className="bc-tags">
+          <div className="blog-list">
+            {blogs.map(blog => (
+              <Link key={blog.id} to={`/blogs/${blog.id}`} className="blog-row">
+                <div className="br-meta">
+                  <span>{blog.date}</span>
+                  <span>{blog.readTime}</span>
+                </div>
+                <div className="br-body">
+                  <h2 className="br-title">{blog.title}</h2>
+                  <p className="br-excerpt">{blog.excerpt}</p>
+                  <div className="br-tags">
                     {blog.tags.map(t => <span key={t} className="tag">{t}</span>)}
                   </div>
-                  <span className="bc-read">{blog.readTime}</span>
                 </div>
-                <h2 className="bc-title">{blog.title}</h2>
-                <p className="bc-excerpt">{blog.excerpt}</p>
-                <div className="bc-footer">
-                  <span className="bc-date">{blog.date}</span>
-                  <span className="bc-read-btn">Read More →</span>
-                </div>
+                <span className="br-arrow" aria-hidden="true">→</span>
               </Link>
             ))}
           </div>
 
           <div className="blogs-cta">
-            <div className="section-label" style={{justifyContent:'center'}}>More Content</div>
-            <h2 className="section-title" style={{textAlign:'center'}}>Want to read more?</h2>
-            <p style={{color:'var(--text-secondary)', textAlign:'center', marginBottom:'28px'}}>
-              Follow me on social media for more tips, tutorials, and updates about mobile development.
-            </p>
-            <div style={{display:'flex', gap:'12px', justifyContent:'center', flexWrap:'wrap'}}>
+            <div>
+              <h2 className="blogs-cta-title">Want to read more?</h2>
+              <p className="blogs-cta-desc">
+                I share code and notes on mobile development on GitHub. Feel free to reach out with questions.
+              </p>
+            </div>
+            <div className="blogs-cta-actions">
               <a href="https://github.com/Vaib19121" target="_blank" rel="noreferrer" className="btn btn-outline">
                 GitHub
               </a>
               <a href="mailto:vaibhavmehar16@gmail.com" className="btn btn-primary">
-                Get In Touch
+                Get in touch
               </a>
             </div>
           </div>

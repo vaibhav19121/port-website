@@ -13,7 +13,6 @@ export default function Projects() {
   return (
     <div className="projects-page">
       <div className="page-hero">
-        <div className="page-hero-glow" />
         <div className="container">
           <div className="section-label">My Work</div>
           <h1 className="page-title">Projects</h1>
@@ -23,12 +22,14 @@ export default function Projects() {
 
       <section className="section">
         <div className="container">
-          <div className="filter-bar">
+          <div className="filter-row">
+          <div className="filter-bar" role="group" aria-label="Filter projects">
             {categories.map(c => (
               <button
                 key={c}
                 className={`filter-btn ${filter === c ? 'active' : ''}`}
                 onClick={() => setFilter(c)}
+                aria-pressed={filter === c}
               >
                 {c}
               </button>
@@ -36,7 +37,8 @@ export default function Projects() {
           </div>
 
           <div className="projects-count">
-            Showing <strong>{filtered.length}</strong> project{filtered.length !== 1 ? 's' : ''}
+            {filtered.length} project{filtered.length !== 1 ? 's' : ''}
+          </div>
           </div>
 
           <div className="projects-grid">

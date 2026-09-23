@@ -1,335 +1,135 @@
-/* Page Hero Section */
-.page-hero {
-  padding: 140px 0 80px;
-  position: relative;
-  overflow: hidden;
-  background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border);
-}
-
-.page-hero-glow {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 600px;
-  height: 300px;
-  background: radial-gradient(ellipse at top, rgba(0, 255, 136, 0.08) 0%, transparent 70%);
-}
-
-.page-title {
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 6vw, 5rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  margin-bottom: 16px;
-}
-
-.page-desc {
-  font-size: 18px;
-  color: var(--text-secondary);
-  max-width: 500px;
-}
-
-
-
-.timeline-date {
-  color: var(--text-muted) !important;
-  font-family: var(--font-display) !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  opacity: 1 !important;
-}
-
-/* Experience Card Content */
-.exp-header {
-  display: flex; 
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 20px;
-  flex-wrap: wrap; 
-  gap: 12px;
-}
-
-.exp-role {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--text-primary) !important;
-  margin-bottom: 4px;
-}
-
-.exp-company {
-  font-size: 15px;
-  color: var(--accent-green) !important;
+.exp-group-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-weight: 500;
-  margin-bottom: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 8px;
+}
+.exp-group-title--spaced { margin-top: 88px; }
+
+.exp-list {
+  list-style: none;
+  border-top: 1px solid var(--line);
 }
 
-.exp-meta { 
-  display: flex; 
-  gap: 16px; 
-  flex-wrap: wrap; 
+.exp-item {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 48px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.exp-meta span { 
-  font-size: 13px; 
-  color: var(--text-muted); 
-}
-
-.exp-type {
-  padding: 3px 10px;
-  border-radius: 100px;
-  font-size: 11px;
-  font-weight: 600;
-  font-family: var(--font-display);
-  background: rgba(255,255,255,0.05);
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-}
-
-.exp-type.current {
-  background: rgba(0,255,136,0.1);
-  color: var(--accent-green);
-  border-color: rgba(0,255,136,0.2);
-}
-
-.exp-current-badge {
-  padding: 6px 14px;
-  border-radius: 100px;
-  font-size: 12px;
-  font-weight: 700;
-  font-family: var(--font-display);
-  background: rgba(0,255,136,0.1);
-  color: var(--accent-green);
-  border: 1px solid rgba(0,255,136,0.3);
-  animation: pulse-glow 3s infinite;
-}
-
-.exp-highlights { 
-  list-style: none; 
-  margin: 0 0 20px 0;
-  padding: 0;
-  display: flex; 
-  flex-direction: column; 
-  gap: 8px; 
-}
-
-.exp-highlight {
-  padding-left: 16px;
-  font-size: 14px;
-  color: var(--text-secondary);
-  line-height: 1.6;
-  position: relative;
-}
-
-.exp-highlight::before {
-  content: '→';
-  position: absolute; 
-  left: 0;
-  color: var(--accent-green);
-  font-size: 12px;
-}
-
-.exp-tech { 
-  display: flex; 
-  flex-wrap: wrap; 
-  gap: 8px; 
-  margin: 0;
-}
-
-/* Education Styles */
-.edu-degree {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--text-primary) !important;
+/* Left column */
+.exp-duration {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-2);
   margin-bottom: 6px;
 }
 
-.edu-school { 
-  font-size: 15px; 
-  color: var(--accent-green) !important; 
-  margin-bottom: 4px; 
+.exp-type {
+  font-size: 13px;
+  color: var(--ink-3);
 }
 
-.edu-location { 
-  font-size: 13px; 
-  color: var(--text-muted) !important;
-  margin: 0;
+/* Right column */
+.exp-main { max-width: 720px; }
+
+.exp-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 6px;
 }
 
-/* Responsive */
-@media (max-width: 1024px) {
-  .page-hero {
-    padding: 120px 0 70px;
-  }
-  
-  .page-title {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-  }
+.exp-role {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.exp-current-badge {
+  padding: 2px 10px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.exp-company {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  font-size: 15px;
+  color: var(--ink-2);
+  margin-bottom: 20px;
+}
+
+.exp-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.exp-highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.exp-highlight {
+  position: relative;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.exp-highlight::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 6px;
+  height: 1px;
+  background: var(--ink-3);
+}
+
+.exp-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 @media (max-width: 768px) {
-  .page-hero {
-    padding: 100px 0 60px;
-  }
-  
-  .page-title {
-    font-size: clamp(2rem, 8vw, 3rem);
-    margin-bottom: 12px;
-  }
-  
-  .page-desc {
-    font-size: 16px;
-    max-width: 100%;
-  }
-
-  .vertical-timeline-element-content {
-    padding: 20px 24px !important;
-  }
-  
-  .exp-header {
-    flex-direction: column;
+  .exp-item {
+    grid-template-columns: 1fr;
     gap: 12px;
+    padding: 32px 0;
   }
-  
-  .exp-role {
-    font-size: 1.1rem !important;
+  .exp-aside {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    align-items: baseline;
   }
-  
-  .exp-company {
-    font-size: 14px !important;
-  }
-  
-  .exp-meta {
-    flex-direction: column;
-    gap: 6px;
-  }
-  
-  .exp-meta span {
-    font-size: 12px;
-  }
-  
-  .exp-current-badge {
-    align-self: flex-start;
-    padding: 5px 12px;
-    font-size: 11px;
-  }
-  
-  .exp-highlights {
-    margin-bottom: 16px;
-    gap: 6px;
-  }
-  
-  .exp-highlight {
-    font-size: 13px;
-    padding-left: 14px;
-  }
-  
-  .timeline-date {
-    font-size: 12px !important;
-  }
-  
-  .vertical-timeline-element-icon {
-    width: 40px !important;
-    height: 40px !important;
-  }
-  
-  .edu-degree {
-    font-size: 1rem !important;
-  }
-  
-  .edu-school {
-    font-size: 14px !important;
-  }
+  .exp-duration { margin-bottom: 0; }
+  .exp-group-title--spaced { margin-top: 64px; }
 }
 
 @media (max-width: 480px) {
-  .page-hero {
-    padding: 85px 0 50px;
-  }
-  
-  .page-title {
-    font-size: clamp(1.75rem, 10vw, 2.5rem);
-    margin-bottom: 10px;
-    letter-spacing: -0.02em;
-  }
-  
-  .page-desc {
-    font-size: 15px;
-    line-height: 1.6;
-  }
-
-  .vertical-timeline-element-content {
-    padding: 16px 18px !important;
-  }
-  
-  .vertical-timeline-element-icon {
-    width: 32px !important;
-    height: 32px !important;
-  }
-  
-  .exp-role {
-    font-size: 1rem !important;
-  }
-  
-  .exp-company {
-    font-size: 13px !important;
-  }
-  
-  .exp-meta {
-    gap: 4px;
-  }
-  
-  .exp-meta span {
-    font-size: 11px;
-  }
-  
-  .exp-type {
-    padding: 2px 8px;
-    font-size: 10px;
-  }
-  
-  .exp-current-badge {
-    padding: 4px 10px;
-    font-size: 10px;
-  }
-  
-  .exp-highlights {
-    margin-bottom: 14px;
-    gap: 5px;
-  }
-  
-  .exp-highlight {
-    font-size: 12px;
-    padding-left: 12px;
-    line-height: 1.5;
-  }
-  
-  .exp-highlight::before {
-    font-size: 10px;
-  }
-  
-  .exp-tech {
-    gap: 6px;
-  }
-  
-  .timeline-date {
-    font-size: 11px !important;
-  }
-  
-  .edu-degree {
-    font-size: 0.95rem !important;
-    line-height: 1.4;
-  }
-  
-  .edu-school {
-    font-size: 13px !important;
-  }
-  
-  .edu-location {
-    font-size: 12px !important;
-  }
+  .exp-role { font-size: 18px; }
+  .exp-highlight { font-size: 14px; }
 }
